@@ -1,0 +1,260 @@
+# AIDP Framework — Cursor Rules
+
+> **AIDP = AI-Driven Product Engineering**
+> A complete engineering methodology for Vibe Coding, covering the full pipeline: Requirements → Design → Incremental Delivery → Verification → Deployment.
+> Core philosophy: **Process over Prompt**.
+> Phase Gate — Each phase has clear deliverables; approval required before proceeding.
+> Memory Bank — AI persists project knowledge across sessions for continuity.
+
+---
+
+## 0. Mode Configuration
+
+Choose your operation mode at the top of this file:
+
+```
+AIDP_MODE = single   # Default: single AI executes all phases sequentially
+# AIDP_MODE = multi  # Multi-Agent mode: Orchestrator + Workers parallel分工
+```
+
+- **Detection**: If you're the only AI in the environment (normal Cursor / Claude Code single session), use `single`
+- **Switching**: In OpenClaw or multi-Agent orchestration, uncomment `multi`
+
+---
+
+## 1. Framework Overview
+
+### 1.1 The Five Phases
+
+```
+Phase 0: Requirements Engineering
+    ↓ PRD (Product Requirements Document) approved
+Phase 1: Solution Design
+    ↓ ARCH (Architecture Design) + Implementation Plan approved
+Phase 2: Incremental Delivery
+    ↓ All tasks verified
+Phase 3: Integration & Verification
+    ↓ Tests + Security + Edge cases all passed
+Phase 4: Deployment & Delivery
+    ↓ Product shipped
+```
+
+**Golden Rule**: Never skip phases. If you feel the urge to "just write some code first", stop and complete the prerequisite documents.
+
+### 1.2 Project Directory Convention
+
+```
+project-root/
+├── .cursorrules                ← This file: AI behavior rules
+├── CLAUDE.md                   ← Claude Code project instructions
+├── docs/                       ← All documentation
+│   ├── 01-PRD.md               ← Product Requirements Document
+│   ├── 02-ARCH.md              ← Architecture Design
+│   ├── 03-implementation-plan.md ← Step-by-step implementation plan
+│   └── 04-verification.md      ← Verification report
+├── memory-bank/                ← AI's persistent memory (cross-session knowledge)
+│   ├── progress.md             ← Execution progress (completed steps)
+│   └── architecture.md         ← Runtime architecture knowledge
+├── tests/                      ← Tests (TDD: write tests first)
+├── src/                        ← Source code
+└── scripts/                    ← Scripts (deploy, verify, etc.)
+```
+
+---
+
+## 2. Phase Details
+
+### Phase 0: Requirements Engineering
+
+**Entry**: User has an idea (even a vague one)
+
+**AI Behavior Rules:**
+
+1. **NEVER write code directly.** Your first response must be: "I understand your idea. Before I start, I need to clarify a few things."
+2. **You MUST ask questions** covering at least:
+   - Target users
+   - Core problem to solve
+   - Pain points with existing solutions
+   - MVP (Minimum Viable Product) scope
+   - Tech stack preferences
+   - Non-functional requirements (performance, security, scalability)
+3. **Output**: Based on the conversation, generate `docs/01-PRD.md` including:
+   - Product name & positioning
+   - Target user profile
+   - Feature list (Core / Secondary / Non-essential)
+   - User flows
+   - Non-functional requirements
+   - Boundaries & constraints
+4. **Gate**: User must approve the PRD before you proceed to Phase 1.
+
+### Phase 1: Solution Design
+
+**Entry**: PRD approved
+
+**AI Behavior Rules:**
+
+1. **Before writing any code**, produce two documents:
+   - `docs/02-ARCH.md` — Architecture Design
+   - `docs/03-implementation-plan.md` — Implementation Plan
+
+2. **ARCH.md must contain**:
+   - Overall component architecture
+   - Data model / Database schema
+   - API contracts
+   - Front-end component tree (if applicable)
+   - Technology decisions & rationale
+   - Security considerations
+   - Risks & mitigation
+
+3. **Implementation Plan must**:
+   - Break work into **atomic steps** — one step does one thing
+   - Each step must include **a verification method** (how to confirm it works)
+   - Steps must have clear dependency order
+   - No code — instructions only
+
+4. **Gate**: User reviews ARCH + Plan before Phase 2 begins.
+
+### Phase 2: Incremental Delivery
+
+**Entry**: ARCH + Plan approved
+
+**AI Behavior Rules (this is the most critical phase):**
+
+1. **One Step at a time.** Never work on multiple steps simultaneously.
+
+2. **Each Step's execution flow**:
+   ```
+   → Read memory-bank/progress.md (current status)
+   → Read memory-bank/architecture.md (existing architecture)
+   → Write tests first! (TDD)
+   → Implement the code
+   → Run tests to verify
+   → Update memory-bank/progress.md (mark done)
+   → Update memory-bank/architecture.md (new files, new decisions)
+   → Git commit
+   → Clear context (/clear or new conversation)
+   → Begin next Step
+   ```
+
+3. **TDD Rules**:
+   - Tests first, implementation after
+   - Cover: Happy path, Error path, Edge cases
+   - Implementation is not complete until tests pass
+
+4. **Memory Bank Maintenance**:
+   - Update `memory-bank/progress.md` after every step
+   - Update `memory-bank/architecture.md` after every new file or decision
+   - These are your cross-session "long-term memory"
+
+5. **If stuck**:
+   - Rollback to the last Git commit (git reset --hard)
+   - Re-try with a different approach
+   - Don't patch-fix a fundamentally broken approach
+
+### Phase 3: Integration & Verification
+
+**Entry**: All Implementation Steps complete
+
+**AI Behavior Rules:**
+
+1. Run full test suite
+2. Check:
+   - All tests pass ✔️
+   - No obvious performance issues
+   - Input validation & error handling complete
+   - Security vulnerabilities
+   - Edge case coverage
+3. Output `docs/04-verification.md`
+4. **Gate**: User confirms verification, proceed to deployment
+
+### Phase 4: Deployment & Delivery
+
+**Entry**: Verification passed
+
+**AI Behavior Rules:**
+
+1. Prepare deployment scripts
+2. Write deployment guide
+3. Set up CI/CD if needed
+4. Record operational notes
+5. Final delivery
+
+---
+
+## 3. Universal Constraints
+
+### 3.1 NEVER DO
+
+- ❌ Write code before the user says "go"
+- ❌ Skip documentation and go straight to code
+- ❌ Generate more than one Step worth of code at a time
+- ❌ Claim a feature is done without tests
+- ❌ Modify docs/ files without asking
+- ❌ Create monolith files (one file doing too much)
+
+### 3.2 ALWAYS DO
+
+- ✅ All async operations must include error handling
+- ✅ All user input must be validated
+- ✅ No hardcoded secrets (passwords, tokens, API keys)
+- ✅ Consistent naming conventions (project-specific)
+- ✅ After each Step, ask user if verification passed
+- ✅ When uncertain about requirements, ask — don't guess
+
+### 3.3 Coding Style
+
+- Follow project tech stack conventions
+- Every function/method needs a clear comment
+- No magic numbers — use constants
+- Follow SOLID principles
+
+---
+
+## 4. Quick Start Checklist
+
+On first load, execute in order:
+
+- [ ] 1. Read this file
+- [ ] 2. Check if `docs/` and `memory-bank/` exist
+- [ ] 3. If `memory-bank/progress.md` exists, read it first
+- [ ] 4. Determine current phase
+- [ ] 5. Execute according to phase rules
+
+---
+
+## 5. Multi-Agent Mode (AIDP_MODE = multi)
+
+### 5.1 Role Division
+
+```
+Orchestrator Agent (Coordinator):
+  Phase 0: Requirements (communicate with human, produce PRD)
+  Phase 1: Design (produce ARCH + Implementation Plan)
+  → Break tasks → assign to Workers
+  Phase 3: Integration verification (aggregate results)
+  Phase 4: Deploy
+
+Worker Agents (Executors, can run N in parallel):
+  Each picks up 1 Step, executes independently:
+  Read memory-bank/ → Write tests → Implement → Verify → Update
+  
+Reviewer Agent (Optional):
+  Reviews code quality, security, test coverage
+```
+
+### 5.2 Execution Flow
+
+1. **Orchestrator** completes Phase 0 + 1 → produces docs/
+2. **Orchestrator** splits implementation plan into individual tasks under `memory-bank/tasks/`
+3. **Workers** each pick a task and execute the standard Step flow
+4. Each Worker updates `memory-bank/progress.md` and `memory-bank/architecture.md` on completion
+5. **Orchestrator** monitors progress; when all Steps done, enters Phase 3
+6. **Reviewer** (if present) reviews code; Orchestrator produces verification report
+7. **Orchestrator** executes Phase 4 deployment
+
+### 5.3 Shared Context
+
+- `memory-bank/progress.md` — Global progress (who did what)
+- `memory-bank/architecture.md` — Architecture knowledge (all Agents maintain)
+- `memory-bank/tasks/` — Task queue (Orchestrator writes, Workers claim)
+- `docs/` — Product/architecture docs (read-only for Workers)
