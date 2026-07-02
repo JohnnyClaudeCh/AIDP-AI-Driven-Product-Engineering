@@ -1,5 +1,7 @@
 # AIDP Framework
 
+[![English](https://img.shields.io/badge/🌐_English-0077B5?style=for-the-badge&logo=github)](README.md) [![中文](https://img.shields.io/badge/🌐_中文-FF6F00?style=for-the-badge&logo=github)](README.zh-CN.md)
+
 > **AI-Driven Product Engineering** — A complete engineering methodology for Vibe Coding.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)

@@ -1,5 +1,7 @@
 # AIDP 框架
 
+[![English](https://img.shields.io/badge/🌐_English-0077B5?style=for-the-badge&logo=github)](README.md) [![中文](https://img.shields.io/badge/🌐_中文-FF6F00?style=for-the-badge&logo=github)](README.zh-CN.md)
+
 > **AI-Driven Product Engineering（人工智能驱动产品工程）** — 面向 Vibe Coding 的完整工程方法论。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
